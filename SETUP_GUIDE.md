@@ -1,6 +1,6 @@
 # 🚀 Quick Setup Guide - Semantic Search for Slack-Recall
 
-## ⚡ Quick Start (5 Minutes)
+## ⚡ Quick Start 
 
 ### Step 1: Install Dependencies
 ```bash
@@ -13,7 +13,7 @@ pip install -r requirements.txt
 - `scikit-learn` - Similarity calculations
 - `numpy` - Vector operations
 
-**Expected time:** 2-3 minutes (includes ~80MB model download on first run)
+**Expected time:** 2-3 minutes
 
 ---
 
@@ -154,27 +154,6 @@ pip install sentence-transformers
 
 ---
 
-## 📊 Performance Expectations
-
-### First Run
-- Model download: 2-3 minutes
-- Model loading: 5-10 seconds
-- First query: 3-5 seconds
-
-### Subsequent Runs
-- Model loading: 2-3 seconds (cached)
-- Each query: <1 second (semantic search only)
-- Full query with Bob AI: 5-30 seconds (depends on Bob)
-
-### Scalability
-| Messages | Search Time | Memory |
-|----------|-------------|--------|
-| 100 | <1 sec | 500MB |
-| 1,000 | <1 sec | 500MB |
-| 10,000 | 1-2 sec | 600MB |
-| 100,000 | 3-5 sec | 800MB |
-
----
 
 ## ✅ Verification Checklist
 
@@ -190,55 +169,11 @@ Before considering the task complete, verify:
 
 ---
 
-## 🤝 Handoff Notes
-
-### For Selwin (Integrator)
-✅ **Ready for integration** - All semantic search components are complete and tested.
-
-**What's been done:**
-1. ✅ Semantic search module (`semantic_search.py`)
-2. ✅ Integration into `app.py` (lines 12, 116-127, 136-143)
-3. ✅ Test suite (`test_semantic_search.py`)
-4. ✅ Full documentation (`SEMANTIC_SEARCH_README.md`)
-
-**What you need to do:**
-1. Test with Bob AI (I don't have Bob installed)
-2. Adjust `top_k` parameter if needed (currently 3)
-3. Add any UI enhancements you want
-
-### For Abdul (Slack Connectivity)
-When you replace `chats.txt` with live Slack API:
-
-**Keep this interface:**
-```python
-# Your function should return a string like this:
-def get_slack_messages():
-    # Your Slack API logic here
-    return raw_text_string  # Same format as chats.txt
-
-# Then semantic search works automatically:
-relevant = search_slack_context(query, get_slack_messages(), top_k=3)
-```
-
-**No changes needed to semantic_search.py** - it works with any text format!
-
----
-
-## 📞 Support
-
-**Developer:** Devidas Gaikwad  
-**Task:** Semantic Search Implementation (Activities 1-4)  
-**Status:** ✅ COMPLETE
-
 **Files to review:**
 1. `semantic_search.py` - Core implementation
 2. `SEMANTIC_SEARCH_README.md` - Technical documentation
 3. `test_semantic_search.py` - Usage examples
 
-**Next steps:**
-1. Selwin: Final Bob AI integration testing
-2. Abdul: Replace chats.txt with Slack API
-3. Team: Demo preparation
 
 ---
 
